@@ -4,7 +4,7 @@
 
 <p align="center">
   <a href="https://github.com/WilyFoxM/TrajectoryProjected/actions/workflows/build.yml"><img src="https://img.shields.io/github/actions/workflow/status/WilyFoxM/TrajectoryProjected/build.yml?branch=main&label=build&labelColor=2a2b2a" alt="Build"></a>
-  <img src="https://img.shields.io/badge/Minecraft-26.1%20%7C%2026.2%20%7C%2026.3-ef6351?labelColor=2a2b2a" alt="Minecraft 26.1 | 26.2 | 26.3">
+  <img src="https://img.shields.io/badge/Minecraft-26.1%20%7C%2026.2%20%7C%2026.3%20%7C%2026.4-ef6351?labelColor=2a2b2a" alt="Minecraft 26.1 | 26.2 | 26.3 | 26.4">
   <img src="https://img.shields.io/badge/loader-Fabric-ef6351?labelColor=2a2b2a" alt="Fabric">
   <img src="https://img.shields.io/badge/Java-25-ef6351?labelColor=2a2b2a" alt="Java 25">
   <img src="https://img.shields.io/badge/license-MIT-ef6351?labelColor=2a2b2a" alt="MIT">
@@ -14,7 +14,7 @@
 
 **See where it lands, and how far the spread can carry it.**
 
-Trajectory Projected is a client-side mod for Minecraft **26.1–26.3 / Fabric** that
+Trajectory Projected is a client-side mod for Minecraft **26.1–26.4 / Fabric** that
 shows where your bow, crossbow, trident or thrown item will land. The flight is
 simulated tick by tick in the order vanilla uses, from the same position and
 rotation the server will fire with, so the line follows the real arrow rather
@@ -87,6 +87,9 @@ Minecraft instance's `mods` folder. Each version has its own file:
 | `+26.1.x` | 26.1, 26.1.1, 26.1.2 | 0.145.1 or newer |
 | `+26.2` | 26.2 | 0.161.0 or newer |
 | `+26.3` | 26.3 | 0.166.2 or newer |
+| `+26.4` | 26.4 | 0.169.3 or newer |
+
+The 26.4 build requires **Fabric Loader 0.20.1+**.
 
 Nothing needs to be installed on the server.
 
@@ -101,7 +104,7 @@ and Russian translations are included.
 
 ## Compatibility
 
-Built for Minecraft **26.1.x, 26.2 and 26.3** with Fabric. I play on 26.2 with **Sodium** (0.9.2 tested).
+Built for Minecraft **26.1.x, 26.2, 26.3 and 26.4** with Fabric. I play on 26.2 with **Sodium** (0.9.2 tested).
 
 With **Iris** (1.11.4 tested) and a shader pack active, the line, markers and spread
 zone are drawn over the pack's finished image, so they look the same as without
@@ -115,6 +118,12 @@ Complementary pack has been checked with Iris 1.11.4.
 
 Other rendering mods have not been tested.
 
+On 26.4, local production-jar smoke tests rendered the settings screen and a drawn
+bow trajectory with OpenGL and Vulkan. The OpenGL run also loaded Sodium 0.9.4 and
+Iris 1.12.4 without a shader pack. An initial Vulkan world-loading run timed out in
+the driver; a repeat with the test's render distance set to four chunks passed.
+Shader packs and sustained Vulkan play on 26.4 have not been tested.
+
 On multiplayer I have tested one small server of my own; the results are under
 [Accuracy](#accuracy). Plugins and custom rules can change what a server fires. Some
 servers don't allow mods like this one, so check the rules of the server you play on.
@@ -127,8 +136,9 @@ vanilla's formulas, which says nothing about the game itself, so I also measured
 in game.
 
 The measurements below were made on 26.2. Each version's file follows its own vanilla,
-and the unit tests run against each version's code; 26.1.x and 26.3 have not been
-measured in game separately.
+and the unit tests run against each version's code. The 26.4 smoke test includes
+one logged bow shot, but no equivalent accuracy series; 26.1.x and 26.3 have not
+been measured in game separately.
 
 I fired 334 logged bow shots and compared each prediction with the launch the server
 sent and with where the arrow stopped. The first 30 partial draws on the server
