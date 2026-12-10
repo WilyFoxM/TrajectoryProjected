@@ -2,7 +2,11 @@ package ru.wilyfox.trajectory.mixin.compat;
 
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
+//? if >=26.4 {
+/*import net.minecraft.client.gui.GuiPipeline;
+*///?} else {
 import com.mojang.blaze3d.pipeline.RenderPipeline;
+//?}
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.resources.Identifier;
 import org.spongepowered.asm.mixin.Mixin;
@@ -31,11 +35,19 @@ abstract class CrosshairMixin {
           @At(
               value = "INVOKE",
               target =
+                  //? if >=26.4 {
+                  /*"Lnet/minecraft/client/gui/GuiGraphicsExtractor;blitSprite(Lnet/minecraft/client/gui/GuiPipeline;Lnet/minecraft/resources/Identifier;IIII)V",
+                  *///?} else {
                   "Lnet/minecraft/client/gui/GuiGraphicsExtractor;blitSprite(Lcom/mojang/blaze3d/pipeline/RenderPipeline;Lnet/minecraft/resources/Identifier;IIII)V",
+                  //?}
               ordinal = 0))
   private void trajectory$turnCrosshair(
       GuiGraphicsExtractor graphics,
+      //? if >=26.4 {
+      /*GuiPipeline pipeline,
+      *///?} else {
       RenderPipeline pipeline,
+      //?}
       Identifier sprite,
       int x,
       int y,

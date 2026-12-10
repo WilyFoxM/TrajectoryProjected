@@ -16,6 +16,16 @@ import java.util.function.Consumer;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import org.joml.Matrix4f;
+//? if >=26.4 {
+/*import com.mojang.renderpearl.api.pipeline.BlendFunction;
+import com.mojang.renderpearl.api.pipeline.ColorTargetState;
+import com.mojang.renderpearl.api.pipeline.DepthStencilState;
+import com.mojang.renderpearl.api.pipeline.PrimitiveTopology;
+import com.mojang.renderpearl.api.pipeline.RenderPassLayout;
+import net.minecraft.client.renderer.BindGroupLayouts;
+*///?} else {
+import net.minecraft.client.renderer.RenderPipelines;
+//?}
 //? if >=26.2 {
 import java.util.Optional;
 //?} else {
@@ -48,13 +58,22 @@ public final class Gpu {
 
   private Gpu() {}
 
-  /** A pipeline builder on {@code snippet} for {@code POSITION_TEX_COLOR} quads. */
-  public static RenderPipeline.Builder texColorQuads(RenderPipeline.Snippet snippet) {
-    //? if >=26.2 {
+  /** Translucent, depth-tested quads without depth writes, for the trajectory's own shaders. */
+  public static RenderPipeline.Builder texColorQuads() {
+    //? if >=26.4 {
+    /*return RenderPipeline.builder()
+        .withBindGroupLayout(BindGroupLayouts.PROJECTION)
+        .withBindGroupLayout(BindGroupLayouts.DYNAMIC_TRANSFORMS)
+        .withVertexBinding(0, DefaultVertexFormat.POSITION_TEX_COLOR)
+        .withPrimitiveTopology(PrimitiveTopology.QUADS)
+        .withColorTargetState(new ColorTargetState(BlendFunction.TRANSLUCENT))
+        .withDepthStencilState(new DepthStencilState(CompareOp.GREATER_THAN_OR_EQUAL, false))
+        .withCull(false);
+    *///?} else if >=26.2 {
     // The snippets we build on already draw quads.
-    return RenderPipeline.builder(snippet).withVertexBinding(0, DefaultVertexFormat.POSITION_TEX_COLOR);
+    return RenderPipeline.builder(RenderPipelines.DEBUG_FILLED_SNIPPET).withVertexBinding(0, DefaultVertexFormat.POSITION_TEX_COLOR);
     //?} else {
-    /*return RenderPipeline.builder(snippet)
+    /*return RenderPipeline.builder(RenderPipelines.DEBUG_FILLED_SNIPPET)
         .withVertexFormat(DefaultVertexFormat.POSITION_TEX_COLOR, VertexFormat.Mode.QUADS);
     *///?}
   }
@@ -111,6 +130,11 @@ public final class Gpu {
                   .createCommandEncoder()
                   .createRenderPass(
                       () -> LABEL,
+                      //? if >=26.4 {
+                      /*depth
+                          ? RenderPassLayout.simple(LABEL, target.getColorTexture().getFormat(), 1, target.getDepthTexture().getFormat())
+                          : RenderPassLayout.simple(LABEL, target.getColorTexture().getFormat(), 1),
+                      *///?}
                       target.getColorTextureView(),
                       //? if >=26.2 {
                       Optional.empty(),
@@ -119,7 +143,9 @@ public final class Gpu {
                       *///?}
                       depth ? target.getDepthTextureView() : null,
                       OptionalDouble.empty())) {
-            //? if >=26.3 {
+            //? if >=26.4 {
+            /*pass.setPipeline(RenderSystem.getCompiledPipeline(type.prepare().pipelineProvider().apply(null), pass.activeSubpass()));
+            *///?} else if >=26.3 {
             /*pass.setPipeline(RenderSystem.getCompiledPipeline(type.pipeline()));
             *///?} else {
             pass.setPipeline(type.pipeline());

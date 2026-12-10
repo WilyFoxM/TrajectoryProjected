@@ -33,3 +33,12 @@ deps.fabric_api = "0.166.2+26.3"
 deps.fabric_api_min = "0.166.2"
 deps.sodium = "mc26.3-0.9.2-fabric"
 deps.iris = "1.11.7+26.3-fabric"
+
+["26.4"]
+mod.mc_label = "26.4"
+mod.mc_compat = "~26.4"
+deps.fabric_loader = "0.20.1"
+deps.fabric_api = "0.169.3+26.4"
+deps.fabric_api_min = "0.169.3"
+deps.sodium = "mc26.4-0.9.4-fabric"
+deps.iris = "1.12.4+26.4-fabric"

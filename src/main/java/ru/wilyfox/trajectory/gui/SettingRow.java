@@ -70,7 +70,13 @@ final class SettingRow extends Button {
   }
 
   @Override
+  //? if >=26.4 {
+  /*protected void extractContents(GuiGraphicsExtractor g) {
+    int mx = g.mouseX();
+    int my = g.mouseY();
+  *///?} else {
   protected void extractContents(GuiGraphicsExtractor g, int mx, int my, float delta) {
+  //?}
     refresh();
     var font = Minecraft.getInstance().font;
     boolean highlighted = isMouseOver(mx, my) || isFocused() || dragging;

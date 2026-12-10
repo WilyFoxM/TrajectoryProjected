@@ -15,18 +15,34 @@ public final class VanillaMath {
     for (int i = 0; i < SIN.length; i++) {
       SIN[i] = (float) Math.sin(i / TABLE_SCALE);
     }
+    //? if >=26.4 {
+    /*SIN[0] = 0.0F;
+    SIN[16384] = 1.0F;
+    SIN[32768] = 0.0F;
+    SIN[49152] = -1.0F;
+    *///?}
   }
 
   private VanillaMath() {}
 
   /** {@code Mth.sin}: table lookup, not {@link Math#sin}. */
   public static float sin(double radians) {
+    //? if >=26.4 {
+    /*return radians >= 0.0
+        ? SIN[(int) ((long) (radians * TABLE_SCALE + 0.5) & 65535L)]
+        : -SIN[(int) ((long) (-radians * TABLE_SCALE + 0.5) & 65535L)];
+    *///?} else {
     return SIN[(int) ((long) (radians * TABLE_SCALE) & 65535L)];
+    //?}
   }
 
   /** {@code Mth.cos}: the sine table shifted by a quarter turn. */
   public static float cos(double radians) {
+    //? if >=26.4 {
+    /*return SIN[(int) ((long) ((radians >= 0.0 ? radians : -radians) * TABLE_SCALE + 16384.0 + 0.5) & 65535L)];
+    *///?} else {
     return SIN[(int) ((long) (radians * TABLE_SCALE + 16384.0) & 65535L)];
+    //?}
   }
 
   /** {@code Mth.wrapDegrees(float)}: maps an angle to [-180, 180). */

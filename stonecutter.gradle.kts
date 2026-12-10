@@ -21,9 +21,15 @@ stonecutter parameters {
         "com.mojang.blaze3d.platform.CompareOp" to "com.mojang.renderpearl.api.pipeline.CompareOp",
     )) {
         replacements {
-            string(renderpearl) { replace(old, new) }
-            string(renderpearl) { replace(old.replace('.', '/'), new.replace('.', '/')) }
+            val moved = renderpearl && (current.parsed < "26.4" || !old.endsWith(".RenderPipeline"))
+            string(moved) { replace(old, new) }
+            string(moved) { replace(old.replace('.', '/'), new.replace('.', '/')) }
         }
+    }
+
+    replacements {
+        string(current.parsed >= "26.4") { replace("LevelRenderContext", "LevelSubmitContext") }
+        string(current.parsed >= "26.4") { replace("RenderSetup.builder(", "RenderSetup.nonOitBuilder(") }
     }
 }
 
@@ -50,6 +56,9 @@ val javaSources = fileTree(rootDir) {
     // Version seams hold Stonecutter conditions (`//? if`), which google-java-format would turn
     // into plain comments (`// ? if`).
     exclude("src/main/java/ru/wilyfox/trajectory/**/compat/**")
+    exclude("src/main/java/ru/wilyfox/trajectory/gui/SettingRow.java")
+    exclude("src/main/java/ru/wilyfox/trajectory/gui/TrajectoryScreen.java")
+    exclude("src/main/java/ru/wilyfox/trajectory/sim/VanillaMath.java")
 }
 
 fun registerFormat(name: String, description: String, vararg mode: String) =
