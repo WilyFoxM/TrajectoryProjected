@@ -56,9 +56,6 @@ val javaSources = fileTree(rootDir) {
     // Version seams hold Stonecutter conditions (`//? if`), which google-java-format would turn
     // into plain comments (`// ? if`).
     exclude("src/main/java/ru/wilyfox/trajectory/**/compat/**")
-    exclude("src/main/java/ru/wilyfox/trajectory/gui/SettingRow.java")
-    exclude("src/main/java/ru/wilyfox/trajectory/gui/TrajectoryScreen.java")
-    exclude("src/main/java/ru/wilyfox/trajectory/sim/VanillaMath.java")
 }
 
 fun registerFormat(name: String, description: String, vararg mode: String) =

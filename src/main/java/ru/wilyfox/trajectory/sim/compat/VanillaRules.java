@@ -24,4 +24,11 @@ public final class VanillaRules {
   *///?} else {
   public static final boolean ARROW_MARGIN_HIT_ON_SURFACE = true;
   //?}
+
+  /** Mth rounds the sine table index and sets exact cardinal values starting in 26.4. */
+  //? if >=26.4 {
+  /*public static final boolean ROUND_TRIG_INDEX = true;
+  *///?} else {
+  public static final boolean ROUND_TRIG_INDEX = false;
+  //?}
 }

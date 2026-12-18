@@ -118,7 +118,7 @@ Complementary pack has been checked with Iris 1.11.4.
 
 Other rendering mods have not been tested.
 
-On 26.4, local production-jar smoke tests rendered the settings screen and a drawn
+On 26.4, @eastmadc tested the settings screen and a drawn
 bow trajectory with OpenGL and Vulkan. The OpenGL run also loaded Sodium 0.9.4 and
 Iris 1.12.4 without a shader pack. An initial Vulkan world-loading run timed out in
 the driver; a repeat with the test's render distance set to four chunks passed.
@@ -212,3 +212,7 @@ shots yet.
 The code is under the [MIT](LICENSE) license. The mod icon and the banner are
 simplified recolors of Minecraft textures, which belong to Mojang, and are not covered
 by that license.
+
+## Attributions
+
+- [@eastmadc](https://github.com/eastmadc) contributed the [Minecraft 26.4 port](https://github.com/WilyFoxM/TrajectoryProjected/pull/35), including rendering, the settings screen and projectile launch math.

@@ -21,7 +21,7 @@ import ru.wilyfox.trajectory.compat.Screens;
 import ru.wilyfox.trajectory.config.TrajectoryConfig;
 
 /** Standalone settings: categories, global search and clipped, accessible controls. */
-public final class TrajectoryScreen extends Screen {
+public final class TrajectoryScreen extends Screens.Panel {
   private final Screen parent;
   private final List<SettingsCatalog.Option> options = SettingsCatalog.create();
   private final List<SettingRow> rows = new ArrayList<>();
@@ -205,14 +205,9 @@ public final class TrajectoryScreen extends Screen {
 
   private Button button(
       int bx, int by, int w, int h, Component label, Runnable action, BooleanSupplier selected) {
-    return new Button(
-        bx, by, w, h, label, ignored -> action.run(), java.util.function.Supplier::get) {
+    return new Screens.PanelButton(bx, by, w, h, label, ignored -> action.run()) {
       @Override
-      //? if >=26.4 {
-      /*protected void extractContents(GuiGraphicsExtractor g) {
-      *///?} else {
-      protected void extractContents(GuiGraphicsExtractor g, int mx, int my, float delta) {
-      //?}
+      protected void drawContents(GuiGraphicsExtractor g, int mx, int my) {
         SettingsTheme.rounded(
             g,
             getX(),
@@ -242,16 +237,8 @@ public final class TrajectoryScreen extends Screen {
   }
 
   @Override
-  //? if >=26.4 {
-  /*public void extractRenderState(GuiGraphicsExtractor g) {
-  *///?} else {
-  public void extractRenderState(GuiGraphicsExtractor g, int mx, int my, float delta) {
-  //?}
-    //? if >=26.4 {
-    /*if (minecraft.level == null) extractPanorama(g);
-    *///?} else {
-    if (minecraft.level == null) extractPanorama(g, delta);
-    //?}
+  protected void drawPanel(GuiGraphicsExtractor g, int mx, int my, float delta) {
+    if (minecraft.level == null) panorama(g, delta);
     extractBlurredBackground(g);
     g.fill(0, 0, width, height, SettingsTheme.SCRIM);
     SettingsTheme.rounded(g, x + 2, y + 3, panelWidth, panelHeight, 8, SettingsTheme.SHADOW);
@@ -284,11 +271,7 @@ public final class TrajectoryScreen extends Screen {
             : Component.translatable(SettingsCatalog.PREFIX + "results", rows.size());
     g.text(font, heading, contentX + 8, contentY + 9, SettingsTheme.TEXT, false);
     g.enableScissor(contentX + 4, viewportTop, contentX + contentWidth - 8, viewportBottom);
-    //? if >=26.4 {
-    /*for (var row : rows) row.extractRenderState(g);
-    *///?} else {
-    for (var row : rows) row.extractRenderState(g, mx, my, delta);
-    //?}
+    for (var row : rows) row.drawRow(g, mx, my, delta);
     if (rows.isEmpty())
       g.text(
           font,
@@ -320,11 +303,6 @@ public final class TrajectoryScreen extends Screen {
           saveError == null ? SettingsTheme.MUTED : SettingsTheme.TEXT,
           false);
     }
-    //? if >=26.4 {
-    /*super.extractRenderState(g);
-    *///?} else {
-    super.extractRenderState(g, mx, my, delta);
-    //?}
   }
 
   @Override
@@ -440,13 +418,6 @@ public final class TrajectoryScreen extends Screen {
   }
 
   @Override
-  //? if >=26.4 {
-  /*public void extractBackground(GuiGraphicsExtractor g) {}
-  *///?} else {
-  public void extractBackground(GuiGraphicsExtractor g, int mx, int my, float delta) {}
-  //?}
-
-  @Override
   public boolean isPauseScreen() {
     return false;
   }
@@ -462,7 +433,7 @@ public final class TrajectoryScreen extends Screen {
     if (saveChanges()) Screens.open(minecraft, parent);
   }
 
-  private final class ResetConfirmation extends Screen {
+  private final class ResetConfirmation extends Screens.Panel {
     ResetConfirmation() {
       super(Component.translatable(SettingsCatalog.PREFIX + "reset.title"));
     }
@@ -495,11 +466,7 @@ public final class TrajectoryScreen extends Screen {
     }
 
     @Override
-    //? if >=26.4 {
-    /*public void extractRenderState(GuiGraphicsExtractor g) {
-    *///?} else {
-    public void extractRenderState(GuiGraphicsExtractor g, int mx, int my, float delta) {
-    //?}
+    protected void drawPanel(GuiGraphicsExtractor g, int mx, int my, float delta) {
       g.fill(0, 0, width, height, SettingsTheme.DIALOG_SCRIM);
       int w = Math.min(320, width - 24), left = (width - w) / 2;
       SettingsTheme.rounded(g, left, height / 2 - 58, w, 112, 7, SettingsTheme.PANEL);
@@ -512,19 +479,7 @@ public final class TrajectoryScreen extends Screen {
           w - 24,
           SettingsTheme.TEXT,
           false);
-      //? if >=26.4 {
-      /*super.extractRenderState(g);
-      *///?} else {
-      super.extractRenderState(g, mx, my, delta);
-      //?}
     }
-
-    @Override
-    //? if >=26.4 {
-    /*public void extractBackground(GuiGraphicsExtractor g) {}
-    *///?} else {
-    public void extractBackground(GuiGraphicsExtractor g, int mx, int my, float delta) {}
-    //?}
 
     @Override
     public boolean isPauseScreen() {

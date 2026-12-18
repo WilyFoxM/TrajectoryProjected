@@ -3,16 +3,16 @@ package ru.wilyfox.trajectory.gui;
 import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.input.InputWithModifiers;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.input.MouseButtonInfo;
 import net.minecraft.network.chat.Component;
+import ru.wilyfox.trajectory.compat.Screens;
 
 /** A keyboard-accessible setting row with an independent value control. */
-final class SettingRow extends Button {
+final class SettingRow extends Screens.PanelButton {
   final SettingsCatalog.Option option;
   private final TrajectoryScreen owner;
   private boolean dragging;
@@ -21,7 +21,7 @@ final class SettingRow extends Button {
   private Component lastTooltip;
 
   SettingRow(TrajectoryScreen owner, SettingsCatalog.Option option) {
-    super(0, 0, 100, 40, option.title(), ignored -> {}, java.util.function.Supplier::get);
+    super(0, 0, 100, 40, option.title(), ignored -> {});
     this.owner = owner;
     this.option = option;
     refresh();
@@ -70,13 +70,7 @@ final class SettingRow extends Button {
   }
 
   @Override
-  //? if >=26.4 {
-  /*protected void extractContents(GuiGraphicsExtractor g) {
-    int mx = g.mouseX();
-    int my = g.mouseY();
-  *///?} else {
-  protected void extractContents(GuiGraphicsExtractor g, int mx, int my, float delta) {
-  //?}
+  protected void drawContents(GuiGraphicsExtractor g, int mx, int my) {
     refresh();
     var font = Minecraft.getInstance().font;
     boolean highlighted = isMouseOver(mx, my) || isFocused() || dragging;
