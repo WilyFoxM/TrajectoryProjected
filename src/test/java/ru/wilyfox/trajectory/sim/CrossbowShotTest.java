@@ -22,7 +22,7 @@ class CrossbowShotTest {
    */
   private static Vec3d vanillaDirection(float yaw, float pitch, float angle) {
     float yRot = Mth.wrapDegrees(yaw);
-    float xRot = Mth.clamp(Mth.wrapDegrees(pitch), -90.0F, 90.0F);
+    float xRot = Math.clamp(Mth.wrapDegrees(pitch), -90.0F, 90.0F);
     Vec3 up = viewVector(xRot - 90.0F, yRot);
     Quaternionf q =
         new Quaternionf().setAngleAxis(angle * (float) (Math.PI / 180.0), up.x, up.y, up.z);

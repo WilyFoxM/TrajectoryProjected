@@ -20,7 +20,7 @@ class ThrowShotTest {
   /** {@code Projectile.shootFromRotation} with vanilla's own math, before spread and movement. */
   private static Vec3d vanillaDirection(float yaw, float pitch, float yOffset) {
     float yRot = Mth.wrapDegrees(yaw);
-    float xRot = Mth.clamp(Mth.wrapDegrees(pitch), -90.0F, 90.0F);
+    float xRot = Math.clamp(Mth.wrapDegrees(pitch), -90.0F, 90.0F);
     float xd =
         -Mth.sin(yRot * (float) (Math.PI / 180.0)) * Mth.cos(xRot * (float) (Math.PI / 180.0));
     float yd = -Mth.sin((xRot + yOffset) * (float) (Math.PI / 180.0));

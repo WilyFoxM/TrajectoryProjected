@@ -26,7 +26,23 @@ import org.joml.Matrix4fc;
  */
 @Mixin(GameRenderer.class)
 abstract class GameRendererAfterLevelMixin {
-  //? if >=26.3 {
+  //? if >=26.4 {
+  /*@WrapOperation(
+      method = "renderLevel",
+      at = @At(value = "INVOKE", target =
+          "Lnet/minecraft/client/renderer/LevelRenderer;render(Lcom/mojang/blaze3d/resource/GraphicsResourceAllocator;ZLnet/minecraft/client/renderer/state/level/CameraRenderState;Lcom/mojang/blaze3d/buffers/GpuBufferSlice;Z)V"))
+  private void trajectory$drawAfterLevel(
+      LevelRenderer levelRenderer,
+      GraphicsResourceAllocator allocator,
+      boolean renderOutline,
+      CameraRenderState cameraState,
+      GpuBufferSlice terrainFog,
+      boolean consistentDepthRequired,
+      Operation<Void> original) {
+    original.call(levelRenderer, allocator, renderOutline, cameraState, terrainFog, consistentDepthRequired);
+    AfterLevel.flush();
+  }
+  *///?} else if >=26.3 {
   /*@WrapOperation(
       method = "renderLevel",
       at =

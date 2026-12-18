@@ -10,7 +10,6 @@ import java.util.List;
 import java.util.function.Predicate;
 import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderContext;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.rendertype.RenderSetup;
 import net.minecraft.client.renderer.rendertype.RenderType;
@@ -48,7 +47,7 @@ final class DotRenderer {
   private static final String MOD_ID = "trajectory_projected";
 
   private static final RenderPipeline VISIBLE =
-      Gpu.texColorQuads(RenderPipelines.DEBUG_FILLED_SNIPPET)
+      Gpu.texColorQuads()
           .withLocation(Identifier.fromNamespaceAndPath(MOD_ID, "pipeline/dots"))
           .withVertexShader(Identifier.fromNamespaceAndPath(MOD_ID, "core/dot"))
           .withFragmentShader(Identifier.fromNamespaceAndPath(MOD_ID, "core/dot"))
@@ -57,7 +56,7 @@ final class DotRenderer {
 
   /** Passes only where terrain is in front of the dot. */
   private static final RenderPipeline HIDDEN =
-      Gpu.texColorQuads(RenderPipelines.DEBUG_FILLED_SNIPPET)
+      Gpu.texColorQuads()
           .withLocation(Identifier.fromNamespaceAndPath(MOD_ID, "pipeline/dots_hidden"))
           .withVertexShader(Identifier.fromNamespaceAndPath(MOD_ID, "core/dot"))
           .withFragmentShader(Identifier.fromNamespaceAndPath(MOD_ID, "core/dot_hidden"))
@@ -67,7 +66,7 @@ final class DotRenderer {
 
   /** The hit marker on a living target: an anti-aliased cross instead of a disc. */
   private static final RenderPipeline CROSS =
-      Gpu.texColorQuads(RenderPipelines.DEBUG_FILLED_SNIPPET)
+      Gpu.texColorQuads()
           .withLocation(Identifier.fromNamespaceAndPath(MOD_ID, "pipeline/cross"))
           .withVertexShader(Identifier.fromNamespaceAndPath(MOD_ID, "core/dot"))
           .withFragmentShader(Identifier.fromNamespaceAndPath(MOD_ID, "core/cross"))
@@ -75,7 +74,7 @@ final class DotRenderer {
           .build();
 
   private static final RenderPipeline CROSS_HIDDEN =
-      Gpu.texColorQuads(RenderPipelines.DEBUG_FILLED_SNIPPET)
+      Gpu.texColorQuads()
           .withLocation(Identifier.fromNamespaceAndPath(MOD_ID, "pipeline/cross_hidden"))
           .withVertexShader(Identifier.fromNamespaceAndPath(MOD_ID, "core/dot"))
           .withFragmentShader(Identifier.fromNamespaceAndPath(MOD_ID, "core/cross_hidden"))
@@ -89,7 +88,7 @@ final class DotRenderer {
    * outlined) is chosen per dot from a ray to the real path point it stands for.
    */
   private static final RenderPipeline OVERLAY =
-      Gpu.texColorQuads(RenderPipelines.DEBUG_FILLED_SNIPPET)
+      Gpu.texColorQuads()
           .withLocation(Identifier.fromNamespaceAndPath(MOD_ID, "pipeline/dots_overlay"))
           .withVertexShader(Identifier.fromNamespaceAndPath(MOD_ID, "core/dot"))
           .withFragmentShader(Identifier.fromNamespaceAndPath(MOD_ID, "core/dot"))
@@ -98,7 +97,7 @@ final class DotRenderer {
           .build();
 
   private static final RenderPipeline OVERLAY_HIDDEN =
-      Gpu.texColorQuads(RenderPipelines.DEBUG_FILLED_SNIPPET)
+      Gpu.texColorQuads()
           .withLocation(Identifier.fromNamespaceAndPath(MOD_ID, "pipeline/dots_overlay_hidden"))
           .withVertexShader(Identifier.fromNamespaceAndPath(MOD_ID, "core/dot"))
           .withFragmentShader(Identifier.fromNamespaceAndPath(MOD_ID, "core/dot_hidden"))
@@ -118,7 +117,7 @@ final class DotRenderer {
 
   /** The spread zone on block faces: a projected decal, depth-tested, never written to depth. */
   private static final RenderPipeline ZONE =
-      Gpu.texColorQuads(RenderPipelines.DEBUG_FILLED_SNIPPET)
+      Gpu.texColorQuads()
           .withLocation(Identifier.fromNamespaceAndPath(MOD_ID, "pipeline/zone"))
           .withVertexShader(Identifier.fromNamespaceAndPath(MOD_ID, "core/dot"))
           .withFragmentShader(Identifier.fromNamespaceAndPath(MOD_ID, "core/zone"))
@@ -136,7 +135,7 @@ final class DotRenderer {
    * depth test frame by frame. A bias following the surface's slope covers that shift.
    */
   private static final RenderPipeline ZONE_OVER_SHADERS =
-      Gpu.texColorQuads(RenderPipelines.DEBUG_FILLED_SNIPPET)
+      Gpu.texColorQuads()
           .withLocation(Identifier.fromNamespaceAndPath(MOD_ID, "pipeline/zone_over_shaders"))
           .withVertexShader(Identifier.fromNamespaceAndPath(MOD_ID, "core/dot"))
           .withFragmentShader(Identifier.fromNamespaceAndPath(MOD_ID, "core/zone"))
@@ -161,7 +160,7 @@ final class DotRenderer {
 
   /** The hook of a fishing rod where it will land: a ghost of the bobber. */
   private static final RenderPipeline BOBBER =
-      Gpu.texColorQuads(RenderPipelines.DEBUG_FILLED_SNIPPET)
+      Gpu.texColorQuads()
           .withLocation(Identifier.fromNamespaceAndPath(MOD_ID, "pipeline/bobber"))
           .withVertexShader(Identifier.fromNamespaceAndPath(MOD_ID, "core/dot"))
           .withFragmentShader(Identifier.fromNamespaceAndPath(MOD_ID, "core/bobber"))
@@ -169,7 +168,7 @@ final class DotRenderer {
           .build();
 
   private static final RenderPipeline BOBBER_HIDDEN =
-      Gpu.texColorQuads(RenderPipelines.DEBUG_FILLED_SNIPPET)
+      Gpu.texColorQuads()
           .withLocation(Identifier.fromNamespaceAndPath(MOD_ID, "pipeline/bobber_hidden"))
           .withVertexShader(Identifier.fromNamespaceAndPath(MOD_ID, "core/dot"))
           .withFragmentShader(Identifier.fromNamespaceAndPath(MOD_ID, "core/bobber_hidden"))
